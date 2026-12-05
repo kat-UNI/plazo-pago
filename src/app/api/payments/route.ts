@@ -6,6 +6,7 @@ import { paymentSchema } from "@/lib/validators";
 import type { PlanCuota } from "@/lib/installments";
 import { buildPaymentConfirmationHtml, buildReceiptAttachedEmailHtml, sendTransactionalEmail } from "@/lib/email";
 import { buildReceiptPdfDocument, receiptFileName } from "@/lib/receiptPdf";
+import { getAppUrl } from "@/lib/appUrl";
 
 function generateReceiptCode(): string {
   const ts = Date.now().toString(36).toUpperCase();
@@ -241,7 +242,7 @@ export async function POST(req: Request) {
     const confirmationTo = debt.user?.email || "";
     const confirmationName = debt.user?.fullName || "Contribuyente";
     const fromAddress = process.env.BREVO_FROM || process.env.SMTP_FROM || "PlazoPago <no-responder@plazopago.pe>";
-    const appUrl = (process.env.NEXT_PUBLIC_APP_URL || req.headers.get("origin") || "http://localhost:3000").replace(/\/$/, "");
+    const appUrl = getAppUrl(req.headers.get("origin"));
 
     if (sendReceiptEmail) {
       const receiptSubject = `Tu constancia de pago - ${entityName}`;

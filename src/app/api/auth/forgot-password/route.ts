@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createHash, randomBytes } from "crypto";
 import { sendTransactionalEmail } from "@/lib/email";
+import { getAppUrl } from "@/lib/appUrl";
 
 export async function POST(req: Request) {
   try {
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
       await prisma.passwordResetToken.create({
         data: { userId: user.id, tokenHash: hash, expiresAt: new Date(Date.now() + 15 * 60 * 1000) },
       });
-      const url = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reset-password?token=${raw}`;
+      const url = `${getAppUrl()}/reset-password?token=${raw}`;
       const subject = "Recuperación de contraseña - PlazoPago";
       const html = `
         <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px">

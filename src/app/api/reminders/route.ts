@@ -2,6 +2,7 @@
 import { prisma, Prisma } from "@/lib/prisma";
 import { getRequestUser } from "@/lib/getUser";
 import { buildReminderEmail5DaysHtml, sendTransactionalEmail } from "@/lib/email";
+import { getAppUrl } from "@/lib/appUrl";
 
 function buildReminderEmail1DayHtml(data: {
   userName: string;
@@ -120,7 +121,7 @@ export async function POST(req: Request) {
     });
     const prefByUser = new Map(reminderPrefs.map((p) => [p.userId, p]));
 
-    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, "");
+    const baseUrl = getAppUrl();
 
     type Attempt = {
       channel: "email" | "sms";
