@@ -40,10 +40,10 @@ export default function RegisterPage() {
       if (res.ok && data.data?.fullName) {
         setFullName(data.data.fullName);
       } else {
-        setError("No pudimos obtener tus datos. Ingresa tu nombre manualmente.");
+        setError("No pudimos verificar tu documento. Intenta nuevamente.");
       }
     } catch {
-      setError("No pudimos obtener tus datos. Ingresa tu nombre manualmente.");
+      setError("No pudimos verificar tu documento. Intenta nuevamente.");
     } finally {
       setLooking(false);
       setLooked(true);
@@ -128,6 +128,7 @@ export default function RegisterPage() {
                     value={dniRuc}
                     onChange={(e) => {
                       setDniRuc(e.target.value);
+                      setFullName("");
                       setLooked(false);
                     }}
                     placeholder="12345678"
@@ -142,8 +143,9 @@ export default function RegisterPage() {
               <Input
                 label="Nombre completo"
                 value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
+                readOnly
                 placeholder="Se autocompleta con RENIEC/SUNAT"
+                className="cursor-not-allowed opacity-70"
                 required
               />
               {looked && fullName && (
