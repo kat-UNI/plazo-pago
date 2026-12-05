@@ -76,6 +76,19 @@ async function main() {
     },
   });
 
+  await prisma.user.upsert({
+    where: { dniRuc: "12345678" },
+    update: {},
+    create: {
+      dniRuc: "12345678",
+      taxpayerType: "NATURAL",
+      fullName: "MARIA GARCIA LOPEZ",
+      email: "maria@test.com",
+      passwordHash: citizenPass,
+      role: "CITIZEN",
+    },
+  });
+
   await prisma.reminderPreference.upsert({
     where: { userId: demoCitizen.id },
     update: {},

@@ -16,6 +16,12 @@ const features = [
   "Fracciona tus deudas en cuotas a tu medida",
 ];
 
+const demoAccounts = [
+  { label: "Contribuyente", dniRuc: "46027897", password: "password123" },
+  { label: "Contribuyente", dniRuc: "12345678", password: "password123" },
+  { label: "Administrador", dniRuc: "10000000", password: "Admin123!" },
+];
+
 function formatCountdown(ms: number) {
   const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
   const minutes = Math.floor(totalSeconds / 60);
@@ -50,6 +56,15 @@ export default function LoginPage() {
     }, 1000);
     return () => clearInterval(timer);
   }, [lockedUntil]);
+
+  const fillDemo = (account: (typeof demoAccounts)[number]) => {
+    setDocType("DNI");
+    setDniRuc(account.dniRuc);
+    setPassword(account.password);
+    setError("");
+    setLockedUntil(null);
+    setLockedDniRuc("");
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -228,7 +243,34 @@ export default function LoginPage() {
                   Regístrate
                 </Link>
               </p>
-              <p className="mt-6 text-center text-xs text-muted">
+
+              <div className="mt-5 rounded-xl border border-dashed border-blue-300/70 bg-blue-50/60 p-3 dark:border-blue-500/40 dark:bg-blue-500/10">
+                <p className="text-center text-[11px] font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
+                  Cuentas de prueba
+                </p>
+                <div className="mt-2 space-y-1.5">
+                  {demoAccounts.map((account) => (
+                    <button
+                      key={account.dniRuc}
+                      type="button"
+                      onClick={() => fillDemo(account)}
+                      className="flex w-full items-center justify-between gap-3 rounded-lg border border-card-border bg-surface px-2.5 py-1.5 text-left transition-colors hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800"
+                    >
+                      <span className="min-w-0">
+                        <span className="block text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
+                          {account.label}
+                        </span>
+                        <span className="block truncate font-mono text-[11px] text-foreground">
+                          {account.dniRuc} · {account.password}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-[11px] font-semibold text-blue-600 dark:text-blue-300">Usar</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <p className="mt-4 text-center text-xs text-muted">
                 Sesión cifrada · se cierra tras 15 minutos de inactividad
               </p>
             </Card>

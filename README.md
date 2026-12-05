@@ -163,6 +163,10 @@ Contribuyente
 DNI: 46027897
 Contraseña: password123
 
+Contribuyente
+DNI: 12345678
+Contraseña: password123
+
 Administrador Lima
 DNI: 10000000
 Contraseña: Admin123!
